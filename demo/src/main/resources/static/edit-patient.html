@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Edit Patient</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f6f9;
+}
+
+.container{
+    width:450px;
+    margin:50px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#3498db;
+    color:white;
+    border:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Edit Patient</h2>
+
+<input type="text" id="patientName">
+
+<input type="number" id="age">
+
+<input type="text" id="gender">
+
+<input type="text" id="phone">
+
+<button onclick="updatePatient()">
+Update Patient
+</button>
+
+</div>
+
+<script>
+
+const id =
+new URLSearchParams(window.location.search)
+.get('id');
+
+fetch('/patients/' + id)
+.then(response => response.json())
+.then(patient => {
+
+document.getElementById('patientName').value =
+patient.patientName;
+
+document.getElementById('age').value =
+patient.age;
+
+document.getElementById('gender').value =
+patient.gender;
+
+document.getElementById('phone').value =
+patient.phone;
+
+});
+
+function updatePatient(){
+
+let patient = {
+
+patientName:
+document.getElementById('patientName').value,
+
+age:
+document.getElementById('age').value,
+
+gender:
+document.getElementById('gender').value,
+
+phone:
+document.getElementById('phone').value
+
+};
+
+fetch('/patients/' + id,{
+
+method:'PUT',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body:JSON.stringify(patient)
+
+})
+.then(response => response.json())
+.then(data => {
+
+alert("Patient Updated Successfully");
+
+window.location =
+"/patients.html";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

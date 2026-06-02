@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Patient</title>
+    <style>
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:400px;
+            margin:50px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px gray;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#3498db;
+            color:white;
+            border:none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Add Patient</h2>
+
+<input type="text" id="name" placeholder="Patient Name">
+
+<input type="number" id="age" placeholder="Age">
+
+<input type="text" id="gender" placeholder="Gender">
+
+<input type="text" id="phone" placeholder="Phone">
+
+<button onclick="savePatient()">Save Patient</button>
+
+</div>
+
+<script>
+
+function savePatient(){
+
+let patient = {
+patientName: document.getElementById("name").value,
+age: document.getElementById("age").value,
+gender: document.getElementById("gender").value,
+phone: document.getElementById("phone").value
+};
+
+fetch("/patients",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(patient)
+})
+.then(response=>response.json())
+.then(data=>{
+alert("Patient Added Successfully");
+});
+
+}
+
+</script>
+
+</body>
+</html>

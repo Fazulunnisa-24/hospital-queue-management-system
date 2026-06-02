@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Patients Management</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    margin:0;
+}
+
+.navbar{
+    background:#2c3e50;
+    color:white;
+    padding:15px;
+    font-size:24px;
+    text-align:center;
+}
+
+.container{
+    padding:20px;
+}
+
+h2{
+    text-align:center;
+}
+
+.search-box{
+    padding:10px;
+    width:300px;
+    margin-right:10px;
+}
+
+.search-btn{
+    padding:10px 15px;
+    background:#3498db;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.add-btn{
+    padding:10px 15px;
+    background:#27ae60;
+    color:white;
+    border:none;
+    cursor:pointer;
+    margin-left:10px;
+}
+
+.delete-btn{
+    background:#e74c3c;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    cursor:pointer;
+    border-radius:4px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    margin-top:20px;
+}
+
+th{
+    background:#3498db;
+    color:white;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+    Hospital Queue Management System
+</div>
+
+<div class="container">
+
+<h2>Patients List</h2>
+
+<input
+type="text"
+id="searchName"
+class="search-box"
+placeholder="Search Patient Name">
+
+<button
+class="search-btn"
+onclick="searchPatient()">
+Search
+</button>
+
+<button
+class="add-btn"
+onclick="window.location='/add-patient.html'">
+Add Patient
+</button>
+
+<table>
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Age</th>
+<th>Gender</th>
+<th>Phone</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="patientTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+loadPatients();
+
+function loadPatients(){
+
+fetch('/patients')
+.then(response => response.json())
+.then(data => {
+
+displayPatients(data);
+
+});
+
+}
+
+function displayPatients(data){
+
+let rows = '';
+
+data.forEach(patient => {
+
+rows += `
+<tr>
+
+<td>${patient.patientId}</td>
+
+<td>${patient.patientName}</td>
+
+<td>${patient.age}</td>
+
+<td>${patient.gender}</td>
+
+<td>${patient.phone}</td>
+
+<td>
+
+<button
+onclick="editPatient(${patient.patientId})">
+
+Edit
+
+</button>
+
+<button
+class="delete-btn"
+onclick="deletePatient(${patient.patientId})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("patientTable").innerHTML =
+rows;
+
+}
+
+function deletePatient(id){
+
+if(confirm("Delete this patient?")){
+
+fetch('/patients/' + id, {
+
+method:'DELETE'
+
+})
+.then(response => response.text())
+.then(data => {
+
+alert(data);
+
+loadPatients();
+
+});
+
+}
+
+}
+function editPatient(id){
+
+window.location =
+"/edit-patient.html?id=" + id;
+
+}
+
+function searchPatient(){
+
+let name =
+document.getElementById("searchName").value;
+
+if(name === ''){
+
+loadPatients();
+return;
+
+}
+
+fetch('/patients/search?name=' + name)
+.then(response => response.json())
+.then(data => {
+
+displayPatients(data);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

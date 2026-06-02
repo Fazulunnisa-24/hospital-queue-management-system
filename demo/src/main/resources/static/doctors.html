@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Doctors Management</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    margin:0;
+}
+
+.navbar{
+    background:#2c3e50;
+    color:white;
+    padding:15px;
+    font-size:24px;
+    text-align:center;
+}
+
+.container{
+    padding:20px;
+}
+
+h2{
+    text-align:center;
+}
+
+.add-btn{
+
+    background:#27ae60;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    cursor:pointer;
+    border-radius:5px;
+    margin-bottom:20px;
+
+}
+
+.add-btn:hover{
+    background:#219150;
+}
+
+.delete-btn{
+
+    background:#e74c3c;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    cursor:pointer;
+    border-radius:5px;
+
+}
+
+.delete-btn:hover{
+    background:#c0392b;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th{
+    background:#27ae60;
+    color:white;
+}
+
+th,td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+    Hospital Queue Management System
+</div>
+
+<div class="container">
+
+<h2>Doctors List</h2>
+
+<button class="add-btn"
+onclick="window.location='/add-doctor.html'">
+Add Doctor
+</button>
+
+<table>
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Doctor Name</th>
+<th>Specialization</th>
+<th>Consultation Fee</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="doctorTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+loadDoctors();
+
+function loadDoctors(){
+
+fetch('/doctors')
+.then(response => response.json())
+.then(data => {
+
+let rows = '';
+
+data.forEach(doctor => {
+
+rows += `
+<tr>
+
+<td>${doctor.doctorId}</td>
+
+<td>${doctor.doctorName}</td>
+
+<td>${doctor.specialization}</td>
+
+<td>${doctor.consultationFee}</td>
+
+<td>
+
+<button onclick="editDoctor(${doctor.doctorId})">
+Edit
+</button>
+
+<button
+class="delete-btn"
+onclick="deleteDoctor(${doctor.doctorId})">
+Delete
+</button>
+
+</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById('doctorTable').innerHTML =
+rows;
+
+});
+
+}
+
+function deleteDoctor(id){
+
+if(confirm("Are you sure you want to delete this doctor?")){
+
+fetch('/doctors/' + id, {
+
+method:'DELETE'
+
+})
+.then(response => response.text())
+.then(data => {
+
+alert(data);
+
+loadDoctors();
+
+});
+
+}
+
+}
+function editDoctor(id){
+
+window.location =
+"/edit-doctor.html?id=" + id;
+
+}
+
+</script>
+
+</body>
+</html>

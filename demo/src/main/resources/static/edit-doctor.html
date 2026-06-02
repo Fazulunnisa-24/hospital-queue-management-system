@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Edit Doctor</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f6f9;
+}
+
+.container{
+    width:450px;
+    margin:50px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#27ae60;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Edit Doctor</h2>
+
+<input type="text" id="doctorName">
+
+<input type="text" id="specialization">
+
+<input type="number" id="consultationFee">
+
+<button onclick="updateDoctor()">
+Update Doctor
+</button>
+
+</div>
+
+<script>
+
+const id =
+new URLSearchParams(window.location.search)
+.get('id');
+
+fetch('/doctors/' + id)
+.then(response => response.json())
+.then(doctor => {
+
+document.getElementById('doctorName').value =
+doctor.doctorName;
+
+document.getElementById('specialization').value =
+doctor.specialization;
+
+document.getElementById('consultationFee').value =
+doctor.consultationFee;
+
+});
+
+function updateDoctor(){
+
+let doctor = {
+
+doctorName:
+document.getElementById('doctorName').value,
+
+specialization:
+document.getElementById('specialization').value,
+
+consultationFee:
+document.getElementById('consultationFee').value
+
+};
+
+fetch('/doctors/' + id, {
+
+method:'PUT',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body:JSON.stringify(doctor)
+
+})
+.then(response => response.json())
+.then(data => {
+
+alert("Doctor Updated Successfully");
+
+window.location =
+"/doctors.html";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

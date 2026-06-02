@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Add Doctor</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f6f9;
+}
+
+.container{
+
+    width:450px;
+    margin:50px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+
+}
+
+h2{
+    text-align:center;
+}
+
+input{
+
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+
+}
+
+button{
+
+    width:100%;
+    padding:12px;
+    background:#27ae60;
+    color:white;
+    border:none;
+    cursor:pointer;
+
+}
+
+button:hover{
+    background:#219150;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Add Doctor</h2>
+
+<input type="text"
+id="doctorName"
+placeholder="Doctor Name">
+
+<input type="text"
+id="specialization"
+placeholder="Specialization">
+
+<input type="number"
+id="consultationFee"
+placeholder="Consultation Fee">
+
+<button onclick="saveDoctor()">
+Save Doctor
+</button>
+
+</div>
+
+<script>
+
+function saveDoctor(){
+
+let doctor = {
+
+doctorName:
+document.getElementById("doctorName").value,
+
+specialization:
+document.getElementById("specialization").value,
+
+consultationFee:
+document.getElementById("consultationFee").value
+
+};
+
+fetch('/doctors',{
+
+method:'POST',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body:JSON.stringify(doctor)
+
+})
+.then(response => response.json())
+.then(data => {
+
+alert("Doctor Added Successfully");
+
+window.location =
+"/doctors.html";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

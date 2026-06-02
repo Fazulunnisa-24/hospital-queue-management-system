@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Queue Management</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f6f9;
+    margin:0;
+}
+
+.navbar{
+    background:#2c3e50;
+    color:white;
+    text-align:center;
+    padding:15px;
+    font-size:24px;
+}
+
+.container{
+    padding:20px;
+}
+
+table{
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+}
+
+th{
+    background:#3498db;
+    color:white;
+}
+
+th,td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+.start-btn{
+    background:#f39c12;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    cursor:pointer;
+}
+
+.complete-btn{
+    background:#27ae60;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    cursor:pointer;
+}
+
+.emergency{
+    background:#ffe5e5;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+Queue Management
+</div>
+
+<div class="container">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Token</th>
+<th>Patient</th>
+<th>Doctor</th>
+<th>Priority</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="queueBody">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+loadQueue();
+
+function loadQueue(){
+
+fetch('/queue/details')
+.then(response => response.json())
+.then(data => {
+
+let rows = '';
+
+data.forEach(queue => {
+
+let rowClass =
+queue.priorityLevel === 'Emergency'
+? 'emergency'
+: '';
+
+rows += `
+<tr class="${rowClass}">
+
+<td>${queue.tokenNumber}</td>
+
+<td>${queue.patientName}</td>
+
+<td>${queue.doctorName}</td>
+
+<td>${queue.priorityLevel}</td>
+
+<td>${queue.status}</td>
+
+<td>
+
+<button
+class="start-btn"
+onclick="startPatient(${queue.queueId})">
+
+Start
+
+</button>
+
+<button
+class="complete-btn"
+onclick="completePatient(${queue.queueId})">
+
+Complete
+
+</button>
+
+</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById('queueBody').innerHTML =
+rows;
+
+});
+
+}
+
+function startPatient(id){
+
+fetch('/queue/' + id + '/start',{
+
+method:'PUT'
+
+})
+.then(() => loadQueue());
+
+}
+
+function completePatient(id){
+
+fetch('/queue/' + id + '/complete',{
+
+method:'PUT'
+
+})
+.then(() => loadQueue());
+
+}
+
+</script>
+
+</body>
+</html>

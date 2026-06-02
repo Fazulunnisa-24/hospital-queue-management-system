@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Assign Patient To Doctor</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f6f9;
+}
+
+.container{
+
+    width:500px;
+    margin:50px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+
+}
+
+h2{
+    text-align:center;
+}
+
+select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#3498db;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Assign Patient To Doctor</h2>
+
+<label>Patient</label>
+
+<select id="patient">
+
+</select>
+
+<label>Doctor</label>
+
+<select id="doctor">
+
+</select>
+
+<label>Priority</label>
+
+<select id="priority">
+
+<option value="Normal">Normal</option>
+
+<option value="Emergency">Emergency</option>
+
+</select>
+
+<button onclick="assignQueue()">
+Generate Token
+</button>
+
+</div>
+
+<script>
+
+loadPatients();
+loadDoctors();
+
+function loadPatients(){
+
+fetch('/patients')
+.then(response => response.json())
+.then(data => {
+
+let options = '';
+
+data.forEach(patient => {
+
+options +=
+`<option value="${patient.patientId}">
+${patient.patientName}
+</option>`;
+
+});
+
+document.getElementById('patient').innerHTML =
+options;
+
+});
+
+}
+
+function loadDoctors(){
+
+fetch('/doctors')
+.then(response => response.json())
+.then(data => {
+
+let options = '';
+
+data.forEach(doctor => {
+
+options +=
+`<option value="${doctor.doctorId}">
+${doctor.doctorName}
+</option>`;
+
+});
+
+document.getElementById('doctor').innerHTML =
+options;
+
+});
+
+}
+
+function assignQueue(){
+
+let queue = {
+
+patientId:
+document.getElementById('patient').value,
+
+doctorId:
+document.getElementById('doctor').value,
+
+priorityLevel:
+document.getElementById('priority').value
+
+};
+
+fetch('/queue',{
+
+method:'POST',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body:JSON.stringify(queue)
+
+})
+.then(response => response.json())
+.then(data => {
+
+alert(
+'Token Generated: ' +
+data.tokenNumber
+);
+
+window.location =
+'/queue.html';
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
