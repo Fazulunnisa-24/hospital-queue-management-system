@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: hospital-queue-management-system
+    runtime: java
+    buildCommand: chmod +x mvnw && ./mvnw clean package -DskipTests
+    startCommand: java -jar target/*.jar
