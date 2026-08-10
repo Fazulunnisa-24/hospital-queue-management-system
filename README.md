@@ -100,6 +100,9 @@ This project is deployed using Render and Docker.
 * Cloud Database Integration
 * Doctor Availability Management
 
+## Deployed Link
+https://hospital-queue-management-system-1-pn1d.onrender.com
+
 ## 👨‍💻 Author
 
 Meer Fazulunnisa Begum
